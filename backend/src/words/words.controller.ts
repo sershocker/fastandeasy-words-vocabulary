@@ -48,6 +48,7 @@ export class WordsController {
 
   @Post()
   create(@Body() body: CreateWordDto) {
+    console.log('create');
     return this.wordsService.create(body);
   }
 
@@ -58,6 +59,7 @@ export class WordsController {
 
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
+    console.log(id);
     return this.wordsService.remove(id);
   }
 }

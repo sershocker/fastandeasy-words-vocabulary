@@ -1,0 +1,21 @@
+@use "../../styles/variables" as *;
+
+.wordsList {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+
+  > * {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    border-radius: 1rem;
+    margin-bottom: 0.2rem;
+    min-width: 400px;
+    max-width: 800px;
+    padding: 0 1rem;
+  }
+}

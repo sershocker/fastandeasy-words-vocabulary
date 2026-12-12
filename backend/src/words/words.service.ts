@@ -22,6 +22,7 @@ export class WordsService {
   }
 
   async create(obj: CreateWordDto) {
+    console.log(JSON.stringify(obj) + ' added');
     return this.prisma.word.create({
       data: { ...obj, rating: 0 },
     });
@@ -44,8 +45,7 @@ export class WordsService {
   }
 
   async remove(id: number) {
-    if (await this.findOne(id))
-      throw new NotFoundException(`Word with id=${id} not found`);
+    await this.findOne(id);
     await this.prisma.word.delete({ where: { id: id } });
   }
 }

@@ -1,0 +1,17 @@
+:root {
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 2. Обязательно для форм: заставляем кнопки и инпуты брать шрифт от body
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
