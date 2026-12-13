@@ -1,0 +1,22 @@
+.main {
+  //padding:;
+  display: grid;
+  grid-template-areas:
+    "sidebar header rightbar"
+    "sidebar main rightbar";
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leftSidebar {
+  grid-area: sidebar;
+}
+
+.rightSidebar {
+  grid-area: rightbar;
+}
+
+.topBar {
+  grid-area: header;
+  color: red;
+}

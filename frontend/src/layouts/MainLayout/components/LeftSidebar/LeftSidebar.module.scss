@@ -1,0 +1,274 @@
+@use "@/styles/variables" as *;
+
+$sidebar-width-desktop: 260px;
+$sidebar-width-collapsed: 68px;
+$breakpoint-tablet: 1024px;
+$transition-duration: 0.25s;
+
+// Цвета
+$bg-color: var(--color-text-pale);
+$hover-bg: #ffffff0f;
+$active-bg: #ffffff1f;
+$text-color: #f4f4f6;
+$text-muted: #9ca3af;
+$border-color: #ffffff14;
+$shadow-color: #00000066;
+$overlay-bg: #00000080;
+$scrollbar-thumb-bg: #ffffff26;
+$error-bg: #ef44441a;
+$error-text-color: #fca5a5;
+$retry-btn-bg: #ffffff1a;
+$retry-btn-hover-bg: #ffffff33;
+
+// Скругления (border-radius)
+$border-radius-md: 8px;
+$border-radius-sm: 4px;
+
+// Миксин для плавного проявления элементов при открытии панели
+@mixin fade-on-open {
+  @media (max-width: $breakpoint-tablet) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    // При закрытии: исчезает быстро (0.15s) до того, как панель сожмется
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+
+    .sidebar.open & {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      // При открытии: появляется плавно с небольшой задержкой (0.08s), пока панель расширяется
+      transition:
+        opacity 0.22s ease 0.08s,
+        visibility 0s linear 0s;
+    }
+  }
+}
+
+.sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: $sidebar-width-desktop;
+  background-color: $bg-color;
+  color: $text-color;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid $border-color;
+  transition: width $transition-duration ease;
+  z-index: 100;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-tablet) {
+    width: $sidebar-width-collapsed;
+    overflow: hidden;
+
+    &.open {
+      width: $sidebar-width-desktop;
+      box-shadow: 4px 0 24px $shadow-color;
+    }
+  }
+}
+
+.header {
+  position: relative;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid $border-color;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-tablet) {
+    justify-content: right;
+    padding: 0 20px;
+  }
+}
+
+.appLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 1.125rem;
+  white-space: nowrap;
+  z-index: 10;
+
+  // Убрали display: none, чтобы работала анимация opacity от 0 до 1
+  @include fade-on-open;
+}
+
+.burgerButton {
+  display: none;
+  background: transparent;
+  border: none;
+  color: $text-color;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius-md;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  left: 14px; // (68px - 40px) / 2 = 14px — точно по центру свернутой панели
+  z-index: 20;
+  transform: rotate(0deg);
+  transition: $transition-duration ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    background-color: $hover-bg;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    display: flex;
+    position: fixed;
+  }
+}
+
+.burgerStub {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $scrollbar-thumb-bg;
+    border-radius: $border-radius-sm;
+  }
+}
+
+.divider {
+  height: 1px;
+  background-color: $border-color;
+  margin: 4px 8px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: $border-radius-md;
+  color: $text-muted;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $hover-bg;
+    color: $text-color;
+  }
+
+  &.active {
+    background-color: $active-bg;
+    color: $text-color;
+    font-weight: 500;
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @include fade-on-open;
+}
+
+.overlay {
+  display: none;
+
+  @media (max-width: $breakpoint-tablet) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: $overlay-bg;
+    z-index: 90;
+  }
+}
+
+.statusMessage {
+  padding: 12px;
+  font-size: 0.875rem;
+  color: $text-muted;
+  text-align: center;
+  white-space: nowrap;
+
+  @include fade-on-open;
+}
+
+.errorBlock {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: $error-bg;
+  border-radius: $border-radius-md;
+  margin: 4px 0;
+
+  @include fade-on-open;
+}
+
+.errorText {
+  font-size: 0.8rem;
+  color: $error-text-color;
+  word-break: break-word;
+}
+
+.retryButton {
+  align-self: flex-start;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  color: $text-color;
+  background-color: $retry-btn-bg;
+  border: none;
+  border-radius: $border-radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $retry-btn-hover-bg;
+  }
+}
