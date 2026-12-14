@@ -1,16 +1,21 @@
+$breakpoint-tablet: 1024px;
 .main {
-  //padding:;
+  padding-left: var(--sidebar-width-desktop);
   display: grid;
   grid-template-areas:
-    "sidebar header rightbar"
-    "sidebar main rightbar";
+    "header header"
+    "main rightbar";
   justify-content: space-between;
   align-items: center;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding-left: var(--sidebar-width-collapsed);
+  }
 }
 
-.leftSidebar {
-  grid-area: sidebar;
-}
+// .leftSidebar {
+//   grid-area: sidebar;
+// }
 
 .rightSidebar {
   grid-area: rightbar;
@@ -18,5 +23,4 @@
 
 .topBar {
   grid-area: header;
-  color: red;
 }

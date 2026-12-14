@@ -15,9 +15,11 @@ datasource db {
 model Cardset {
     id          Int     @id @default(autoincrement())
     name        String
-    definition  String
+    definition  String?
     words       Word[]
-    rating      Int
+    rating      Int @default(0)
+    color       String @default("blue")
+    icon        String @default("📁")
 }
 
 

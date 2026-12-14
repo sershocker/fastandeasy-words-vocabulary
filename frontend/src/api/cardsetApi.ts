@@ -1,9 +1,8 @@
 import type { CardsetDto, Cardset } from "../types/Cardset";
-
-const API_BASE_URL = "http://localhost"; // При необходимости добавь порт, например :3000 или :5000
+import { API_URL } from "./config";
 
 export const fetchCardsets = async (signal?: AbortSignal): Promise<Cardset[]> => {
-  const response = await fetch(`${API_BASE_URL}/cardsets`, {
+  const response = await fetch(`${API_URL}/cardsets`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

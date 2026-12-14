@@ -1,9 +1,9 @@
 @use "@/styles/variables" as *;
 
-$sidebar-width-desktop: 260px;
-$sidebar-width-collapsed: 68px;
-$breakpoint-tablet: 1024px;
+$sidebar-width-desktop: var(--sidebar-width-desktop);
+$sidebar-width-collapsed: var(--sidebar-width-collapsed);
 $transition-duration: 0.25s;
+$breakpoint-tablet: 1024px;
 
 // Цвета
 $bg-color: var(--color-text-pale);
@@ -75,12 +75,12 @@ $border-radius-sm: 4px;
 
 .header {
   position: relative;
-  height: 64px;
+  height: $sidebar-width-collapsed;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0 20px;
-  border-bottom: 1px solid $border-color;
+  //border-bottom: 1px solid $border-color;
   flex-shrink: 0;
 
   @media (max-width: $breakpoint-tablet) {
@@ -169,36 +169,6 @@ $border-radius-sm: 4px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-
-.navItem {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  background: transparent;
-  border: none;
-  border-radius: $border-radius-md;
-  color: $text-muted;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-align: left;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-  white-space: nowrap;
-
-  &:hover {
-    background-color: $hover-bg;
-    color: $text-color;
-  }
-
-  &.active {
-    background-color: $active-bg;
-    color: $text-color;
-    font-weight: 500;
-  }
 }
 
 .icon {

@@ -1,0 +1,35 @@
+.topBar {
+  width: 100hv;
+  height: var(--sidebar-width-collapsed);
+  background-color: var(--color-secondary-pale);
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.centerPanel {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  padding: 0 10px;
+  gap: 20px;
+
+  .cardsetIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    font-size: 1.6rem;
+  }
+  .cardsetTitle {
+    color: var(--color-text-white);
+    font-size: 1.3rem;
+    font-family: inherit;
+  }
+}
+
+.rightPanel {
+}

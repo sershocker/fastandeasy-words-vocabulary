@@ -180,7 +180,7 @@ export type CardsetGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type CardsetGroupByOutputType = {
   id: number
   name: string
-  definition: string
+  definition: string | null
   rating: number
   _count: CardsetCountAggregateOutputType | null
   _avg: CardsetAvgAggregateOutputType | null
@@ -210,7 +210,7 @@ export type CardsetWhereInput = {
   NOT?: Prisma.CardsetWhereInput | Prisma.CardsetWhereInput[]
   id?: Prisma.IntFilter<"Cardset"> | number
   name?: Prisma.StringFilter<"Cardset"> | string
-  definition?: Prisma.StringFilter<"Cardset"> | string
+  definition?: Prisma.StringNullableFilter<"Cardset"> | string | null
   rating?: Prisma.IntFilter<"Cardset"> | number
   words?: Prisma.WordListRelationFilter
 }
@@ -218,7 +218,7 @@ export type CardsetWhereInput = {
 export type CardsetOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  definition?: Prisma.SortOrder
+  definition?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   words?: Prisma.WordOrderByRelationAggregateInput
 }
@@ -229,7 +229,7 @@ export type CardsetWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CardsetWhereInput[]
   NOT?: Prisma.CardsetWhereInput | Prisma.CardsetWhereInput[]
   name?: Prisma.StringFilter<"Cardset"> | string
-  definition?: Prisma.StringFilter<"Cardset"> | string
+  definition?: Prisma.StringNullableFilter<"Cardset"> | string | null
   rating?: Prisma.IntFilter<"Cardset"> | number
   words?: Prisma.WordListRelationFilter
 }, "id">
@@ -237,7 +237,7 @@ export type CardsetWhereUniqueInput = Prisma.AtLeast<{
 export type CardsetOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  definition?: Prisma.SortOrder
+  definition?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   _count?: Prisma.CardsetCountOrderByAggregateInput
   _avg?: Prisma.CardsetAvgOrderByAggregateInput
@@ -252,13 +252,13 @@ export type CardsetScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CardsetScalarWhereWithAggregatesInput | Prisma.CardsetScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Cardset"> | number
   name?: Prisma.StringWithAggregatesFilter<"Cardset"> | string
-  definition?: Prisma.StringWithAggregatesFilter<"Cardset"> | string
+  definition?: Prisma.StringNullableWithAggregatesFilter<"Cardset"> | string | null
   rating?: Prisma.IntWithAggregatesFilter<"Cardset"> | number
 }
 
 export type CardsetCreateInput = {
   name: string
-  definition: string
+  definition?: string | null
   rating: number
   words?: Prisma.WordCreateNestedManyWithoutCardsetInput
 }
@@ -266,14 +266,14 @@ export type CardsetCreateInput = {
 export type CardsetUncheckedCreateInput = {
   id?: number
   name: string
-  definition: string
+  definition?: string | null
   rating: number
   words?: Prisma.WordUncheckedCreateNestedManyWithoutCardsetInput
 }
 
 export type CardsetUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   words?: Prisma.WordUpdateManyWithoutCardsetNestedInput
 }
@@ -281,7 +281,7 @@ export type CardsetUpdateInput = {
 export type CardsetUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   words?: Prisma.WordUncheckedUpdateManyWithoutCardsetNestedInput
 }
@@ -289,20 +289,20 @@ export type CardsetUncheckedUpdateInput = {
 export type CardsetCreateManyInput = {
   id?: number
   name: string
-  definition: string
+  definition?: string | null
   rating: number
 }
 
 export type CardsetUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CardsetUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -346,6 +346,10 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -372,14 +376,14 @@ export type CardsetUpdateOneWithoutWordsNestedInput = {
 
 export type CardsetCreateWithoutWordsInput = {
   name: string
-  definition: string
+  definition?: string | null
   rating: number
 }
 
 export type CardsetUncheckedCreateWithoutWordsInput = {
   id?: number
   name: string
-  definition: string
+  definition?: string | null
   rating: number
 }
 
@@ -401,14 +405,14 @@ export type CardsetUpdateToOneWithWhereWithoutWordsInput = {
 
 export type CardsetUpdateWithoutWordsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CardsetUncheckedUpdateWithoutWordsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  definition?: Prisma.StringFieldUpdateOperationsInput | string
+  definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -489,7 +493,7 @@ export type $CardsetPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    definition: string
+    definition: string | null
     rating: number
   }, ExtArgs["result"]["cardset"]>
   composites: {}

@@ -1,0 +1,98 @@
+@use "../../styles/variables" as *;
+// Цвета и скругления (при необходимости можно вынести в глобальные переменные)
+$hover-bg: rgba(255, 255, 255, 0.06);
+$active-bg: rgba(255, 255, 255, 0.12);
+$text-color: var(--color-text-white);
+$text-muted: #9ca3af;
+$border-radius-md: 8px;
+$transition-fast: 0.15s ease;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: $border-radius-md;
+  color: $text-muted;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $hover-bg;
+    color: $text-color;
+  }
+
+  &.active {
+    background-color: $active-bg;
+    color: $text-color;
+    font-weight: 500;
+  }
+}
+
+// Горизонтальный режим (isVertical = false): значок слева, текст справа
+.horizontal {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+// Вертикальный режим (isVertical = true): значок сверху, текст внизу посередине
+.vertical {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.round {
+  border-radius: 100px;
+  padding: 10px 10px;
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    opacity 0.22s ease 0.08s,
+    visibility 0s linear 0s;
+}
+
+// Состояние скрытого текста (showText = false)
+.textHidden {
+  // В вертикальном режиме полностью убираем текст из потока, чтобы иконка встала по центру
+  &.vertical .text {
+    display: none;
+  }
+
+  // В горизонтальном режиме плавно скрываем (удобно для сворачиваемого сайдбара)
+  &.horizontal .text {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+}

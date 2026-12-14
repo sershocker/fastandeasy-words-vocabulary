@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./LeftSidebar.module.scss";
-import type { Cardset } from "../../../../types/Cardset";
+import type { Cardset } from "@/types/Cardset";
+import IconButton from "@/components/IconButton/IconButton";
 
 interface LeftSidebarProps {
   className?: string;
@@ -53,14 +54,15 @@ function LeftSidebar({
         </div>
 
         <nav className={styles.nav}>
-          <button
-            type="button"
-            className={`${styles.navItem} ${styles.allWords} ${activeId === null ? styles.active : ""}`}
+          <IconButton
+            icon="🗂️"
+            text="Все слова"
+            isVertical={false}
+            showText={true}
+            isActive={activeId === null}
+            className={styles.fullWidthButton} // width: 100%
             onClick={() => handleItemClick(null)}
-          >
-            <span className={styles.icon}>🗂️</span>
-            <span className={styles.title}>Все слова</span>
-          </button>
+          />
 
           <div className={styles.divider} />
 
@@ -82,23 +84,20 @@ function LeftSidebar({
           {/* Список элементов */}
           {!isLoading && !error && (
             <ul className={styles.list}>
-              {items.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className={`${styles.navItem} ${isActive ? styles.active : ""}`}
-                      onClick={() => handleItemClick(item.id)}
-                    >
-                      <span className={styles.icon} style={{ color: item.color }}>
-                        {item.icon}
-                      </span>
-                      <span className={styles.title}>{item.title}</span>
-                    </button>
-                  </li>
-                );
-              })}
+              {items.map((item) => (
+                <li key={item.id}>
+                  <IconButton
+                    icon={item.icon}
+                    text={item.title}
+                    color={item.color}
+                    isVertical={false}
+                    showText={true}
+                    isActive={activeId === item.id}
+                    className={styles.fullWidthButton} // width: 100%
+                    onClick={() => handleItemClick(item.id)}
+                  />
+                </li>
+              ))}
             </ul>
           )}
         </nav>

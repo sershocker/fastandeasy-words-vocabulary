@@ -3,10 +3,14 @@ import { CreateWordDto, UpdateWordDto } from './words.controller.js';
 import { IsOptional } from 'class-validator';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Prisma, Word } from '../generated/prisma/client.js';
+import { CardsetsService } from '../cardsets/cardsets.service.js';
 
 @Injectable()
 export class WordsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cardsetsService: CardsetsService,
+  ) {}
 
   async findAll() {
     //return this.data;
@@ -23,9 +27,16 @@ export class WordsService {
 
   async create(obj: CreateWordDto) {
     console.log(JSON.stringify(obj) + ' added');
-    return this.prisma.word.create({
+
+    const createdWord = await this.prisma.word.create({
       data: { ...obj, rating: 0 },
     });
+
+    if (createdWord.cardsetId !== null) {
+      await this.cardsetsService.recalculateRating(createdWord.cardsetId);
+    }
+
+    return createdWord;
   }
 
   async update(id: number, obj: UpdateWordDto) {
@@ -38,6 +49,10 @@ export class WordsService {
       data: obj,
     });
 
+    if (answer.cardsetId) {
+      await this.cardsetsService.recalculateRating(answer.cardsetId);
+    }
+
     return {
       message: 'Words data was updated',
       word: answer,
@@ -45,7 +60,11 @@ export class WordsService {
   }
 
   async remove(id: number) {
-    await this.findOne(id);
+    const word = await this.findOne(id);
     await this.prisma.word.delete({ where: { id: id } });
+
+    if (word.cardsetId) {
+      await this.cardsetsService.recalculateRating(word.cardsetId);
+    }
   }
 }

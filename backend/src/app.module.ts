@@ -4,6 +4,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { WordsModule } from './words/words.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { CardsetsModule } from './cardsets/cardsets.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,6 +19,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PrismaModule,
     WordsModule,
+    CardsetsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

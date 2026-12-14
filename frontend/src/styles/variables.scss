@@ -1,11 +1,20 @@
 :root {
   --color-primary: #3b82f6;
   --color-primary-pale: #bbd5ff;
-  --color-secondary-pale: #ffde84;
+  --color-primary-pale: #bbd5ff;
+  --color-secondary-pale: #5275af;
   --color-text: #1f2937;
+  --color-text-white: #f4f4f6;
   --color-text-pale: #4b6383;
   --spacing-md: 16px;
   --border-color: #000000;
 
   --border-radius: 4px;
+
+  --sidebar-width-desktop: 260px;
+  --sidebar-width-collapsed: 68px;
+
+  //breakpoints
+  $breakpoint-tablet: 1024px;
+  $breakpoint-phone: 790px;
 }

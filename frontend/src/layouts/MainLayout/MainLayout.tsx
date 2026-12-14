@@ -10,7 +10,7 @@ function MainLayout() {
   const [selectedSetId, setSelectedSetId] = useState<string | number | null>(null);
   const { cardsets, isLoading, error, refetch } = useCardsets();
   return (
-    <div className={styles.main}>
+    <div>
       <LeftSidebar
         className={styles.leftSidebar}
         items={cardsets}
@@ -20,9 +20,11 @@ function MainLayout() {
         onSelect={setSelectedSetId}
         onRetry={refetch}
       />
-      <TopBar className={styles.topBar}></TopBar>
-      <WordsList />
-      <RightSidebar className={styles.rightSidebar}></RightSidebar>
+      <div className={styles.main}>
+        <TopBar className={styles.topBar}></TopBar>
+        <WordsList />
+        <RightSidebar className={styles.rightSidebar}></RightSidebar>
+      </div>
     </div>
   );
 }
