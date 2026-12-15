@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import styles from "./LeftSidebar.module.scss";
 import type { Cardset } from "@/types/Cardset";
 import IconButton from "@/components/IconButton/IconButton";
+import { Check, Plus, LayersPlus } from "lucide-react";
 
 interface LeftSidebarProps {
   className?: string;
@@ -11,6 +12,7 @@ interface LeftSidebarProps {
   error?: string | null;
   onSelect: (id: string | number | null) => void;
   onRetry?: () => void;
+  onCreateClick?: () => void; // Коллбэк открытия окна создания
 }
 
 function LeftSidebar({
@@ -21,6 +23,7 @@ function LeftSidebar({
   error = null,
   onSelect,
   onRetry,
+  onCreateClick,
 }: LeftSidebarProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -33,20 +36,30 @@ function LeftSidebar({
     }
   };
 
+  const handleCreate = () => {
+    // На планшетах/мобильных закрываем сайдбар перед открытием модалки
+    if (window.innerWidth <= 1024) {
+      setIsMobileOpen(false);
+    }
+    onCreateClick?.();
+  };
+
   return (
     <>
-      {isMobileOpen && <div className={`${styles.overlay} `} onClick={() => setIsMobileOpen(false)} />}
+      {isMobileOpen && <div className={styles.overlay} onClick={() => setIsMobileOpen(false)} />}
+
+      {/* Кнопка вынесена за пределы aside, чтобы не уезжать вместе с ним на телефонах */}
+      <button
+        type="button"
+        className={`${styles.burgerButton} ${isMobileOpen ? styles.open : ""}`}
+        onClick={handleToggleSidebar}
+        aria-label="Открыть/закрыть меню"
+      >
+        <span className={styles.burgerStub}>☰</span>
+      </button>
 
       <aside className={`${styles.sidebar} ${isMobileOpen ? styles.open : ""} ${className || ""}`}>
         <div className={styles.header}>
-          <button
-            type="button"
-            className={`${styles.burgerButton} ${isMobileOpen ? styles.open : ""}`}
-            onClick={handleToggleSidebar}
-            aria-label="Открыть/закрыть меню"
-          >
-            <span className={styles.burgerStub}>☰</span>
-          </button>
           <div className={styles.appLogo}>
             <span className={styles.logoText}>Fastandeasy</span>
             <span className={styles.logoIcon}>📚</span>
@@ -60,7 +73,7 @@ function LeftSidebar({
             isVertical={false}
             showText={true}
             isActive={activeId === null}
-            className={styles.fullWidthButton} // width: 100%
+            className={styles.fullWidthButton}
             onClick={() => handleItemClick(null)}
           />
 
@@ -85,21 +98,34 @@ function LeftSidebar({
           {!isLoading && !error && (
             <ul className={styles.list}>
               {items.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className={styles.listItem}>
                   <IconButton
                     icon={item.icon}
-                    text={item.title}
+                    text={item.name}
                     color={item.color}
                     isVertical={false}
                     showText={true}
                     isActive={activeId === item.id}
-                    className={styles.fullWidthButton} // width: 100%
+                    className={styles.fullWidthButton}
                     onClick={() => handleItemClick(item.id)}
                   />
                 </li>
               ))}
             </ul>
           )}
+
+          {/* Кнопка создания нового набора */}
+          <>
+            <div className={styles.divider} />
+            <IconButton
+              icon={<LayersPlus />}
+              text="Новый набор"
+              isVertical={false}
+              showText={true}
+              className={`${styles.fullWidthButton} ${styles.createButton}`}
+              onClick={handleCreate}
+            />
+          </>
         </nav>
       </aside>
     </>

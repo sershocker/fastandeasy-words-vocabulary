@@ -1,3 +1,6 @@
+$breakpoint-tablet: 1024px;
+$breakpoint-phone: 790px;
+
 .topBar {
   width: 100hv;
   height: var(--sidebar-width-collapsed);
@@ -6,6 +9,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  @media (max-width: $breakpoint-phone) {
+    padding-left: 68px;
+  }
 }
 
 .centerPanel {

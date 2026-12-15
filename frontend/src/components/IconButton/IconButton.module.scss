@@ -1,16 +1,16 @@
 @use "../../styles/variables" as *;
 // Цвета и скругления (при необходимости можно вынести в глобальные переменные)
-$hover-bg: rgba(255, 255, 255, 0.06);
+$hover-bg: rgba(255, 255, 255, 0.16);
 $active-bg: rgba(255, 255, 255, 0.12);
 $text-color: var(--color-text-white);
-$text-muted: #9ca3af;
+$text-muted: var(--color-text-white);
 $border-radius-md: 8px;
 $transition-fast: 0.15s ease;
 
 .button {
   display: inline-flex;
   align-items: center;
-  background: transparent;
+  background-color: color-mix(in srgb, var(--btn-color, var(--hover-bg)) 20%, transparent);
   border: none;
   border-radius: $border-radius-md;
   color: $text-muted;
@@ -24,11 +24,13 @@ $transition-fast: 0.15s ease;
 
   &:hover {
     background-color: $hover-bg;
+    //opacity: 0.7;
+    background-color: color-mix(in srgb, var(--btn-color, var(--hover-bg)) 50%, transparent);
     color: $text-color;
   }
 
   &.active {
-    background-color: $active-bg;
+    background-color: color-mix(in srgb, var(--btn-color, var(--hover-bg)) 90%, transparent);
     color: $text-color;
     font-weight: 500;
   }

@@ -72,7 +72,9 @@ export const CardsetScalarFieldEnum = {
   id: 'id',
   name: 'name',
   definition: 'definition',
-  rating: 'rating'
+  rating: 'rating',
+  color: 'color',
+  icon: 'icon'
 } as const
 
 export type CardsetScalarFieldEnum = (typeof CardsetScalarFieldEnum)[keyof typeof CardsetScalarFieldEnum]

@@ -1,3 +1,7 @@
+//breakpoints
+$breakpoint-tablet: 1024px;
+$breakpoint-phone: 790px;
+
 :root {
   --color-primary: #3b82f6;
   --color-primary-pale: #bbd5ff;
@@ -13,8 +17,4 @@
 
   --sidebar-width-desktop: 260px;
   --sidebar-width-collapsed: 68px;
-
-  //breakpoints
-  $breakpoint-tablet: 1024px;
-  $breakpoint-phone: 790px;
 }

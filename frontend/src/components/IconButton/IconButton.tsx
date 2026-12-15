@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { type CSSProperties } from "react";
 import styles from "./IconButton.module.scss";
 
 export interface IconButtonProps {
@@ -18,7 +19,7 @@ export interface IconButtonProps {
 function IconButton({
   icon,
   text,
-  color,
+  color = "#ffffff29",
   isVertical = false,
   showText = true,
   isRound = false,
@@ -29,6 +30,7 @@ function IconButton({
   return (
     <button
       type="button"
+      style={color ? ({ "--btn-color": color } as CSSProperties) : undefined}
       className={[
         styles.button,
         isVertical ? styles.vertical : styles.horizontal,
@@ -40,12 +42,9 @@ function IconButton({
         .filter(Boolean)
         .join(" ")}
       onClick={onClick}
-      title={!showText ? text : undefined} // Подсказка при наведении, если текст скрыт
+      title={!showText ? text : undefined}
     >
-      <span className={styles.icon} style={color ? { color } : undefined}>
-        {icon}
-      </span>
-
+      <span className={styles.icon}>{icon}</span>
       <span className={styles.text}>{text}</span>
     </button>
   );

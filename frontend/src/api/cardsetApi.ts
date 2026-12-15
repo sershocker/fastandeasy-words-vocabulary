@@ -20,7 +20,7 @@ export const fetchCardsets = async (signal?: AbortSignal): Promise<Cardset[]> =>
   return data.map((item) => ({
     id: item.id,
     icon: item.icon, // Если используешь иконочный шрифт/библиотеку, здесь можно маппить строку в компонент
-    title: item.title ?? "Без названия",
+    name: item.name ?? "Без названия",
     color: item.color || "#9ca3af",
   }));
 };

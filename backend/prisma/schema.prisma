@@ -18,8 +18,8 @@ model Cardset {
     definition  String?
     words       Word[]
     rating      Int @default(0)
-    color       String @default("blue")
-    icon        String @default("📁")
+    color       String? @default("blue")
+    icon        String? @default("📁")
 }
 
 

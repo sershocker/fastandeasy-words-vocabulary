@@ -1,4 +1,5 @@
 $breakpoint-tablet: 1024px;
+$breakpoint-phone: 790px;
 .main {
   padding-left: var(--sidebar-width-desktop);
   display: grid;
@@ -11,6 +12,10 @@ $breakpoint-tablet: 1024px;
   @media (max-width: $breakpoint-tablet) {
     padding-left: var(--sidebar-width-collapsed);
   }
+
+  @media (max-width: $breakpoint-phone) {
+    padding-left: 0;
+  }
 }
 
 // .leftSidebar {
@@ -19,8 +24,19 @@ $breakpoint-tablet: 1024px;
 
 .rightSidebar {
   grid-area: rightbar;
+  display: none;
 }
 
 .topBar {
   grid-area: header;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
 }
