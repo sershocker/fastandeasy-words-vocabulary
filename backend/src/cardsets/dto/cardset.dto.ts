@@ -9,7 +9,7 @@ export class CreateCardsetDto {
 
   @IsString()
   @IsOptional()
-  definition?: string;
+  description?: string;
 
   @IsString()
   @IsOptional()

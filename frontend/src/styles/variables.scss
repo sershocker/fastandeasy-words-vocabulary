@@ -1,20 +1,73 @@
-//breakpoints
-$breakpoint-tablet: 1024px;
-$breakpoint-phone: 790px;
-
 :root {
+  // Brand & Surface Colors
   --color-primary: #3b82f6;
   --color-primary-pale: #bbd5ff;
-  --color-primary-pale: #bbd5ff;
   --color-secondary-pale: #5275af;
+
+  // Text Colors
   --color-text: #1f2937;
   --color-text-white: #f4f4f6;
   --color-text-pale: #4b6383;
+
+  // Layout & Spacing
   --spacing-md: 16px;
-  --border-color: #000000;
-
-  --border-radius: 4px;
-
   --sidebar-width-desktop: 260px;
   --sidebar-width-collapsed: 68px;
+
+  // Borders & Radius
+  --border-color: #000000;
+  --border-radius: 4px;
 }
+
+// --- Breakpoints ---
+$breakpoint-tablet: 1440px;
+$breakpoint-phone: 790px;
+
+// --- Colors: Surfaces & Backgrounds ---
+$bg-surface: #ffffff;
+$bg-color: var(--color-text-pale);
+$hover-bg: #ffffff0f;
+$active-bg: #ffffff1f;
+$input-bg-hover: #4b63830d;
+$overlay-bg: #00000080;
+$scrollbar-thumb-bg: #ffffff26;
+$retry-btn-bg: #ffffff1a;
+$retry-btn-hover-bg: #ffffff33;
+
+// --- Colors: Text ---
+$text-color: var(--color-text-white);
+$text-muted: #9ca3af;
+
+// --- Colors: Borders & Dividers ---
+$border-color: #ffffff14;
+$composer-border: #1f293724;
+$input-border: #1f293733;
+$divider-color: #4b63832e;
+
+// --- Colors: Status & Errors ---
+$error-color: #ef4444;
+$error-bg: #ef44441a;
+$error-text-color: #fca5a5;
+
+// --- Layout & Dimensions ---
+$sidebar-width-desktop: 260px;
+$sidebar-width-collapsed: 68px;
+$modal-max-width: 480px;
+
+// --- Borders & Radius ---
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// --- Shadows ---
+$shadow-color: #00000066;
+$composer-shadow:
+  0 8px 24px -4px #1f29371a,
+  0 2px 6px -1px #1f29370f;
+$modal-shadow:
+  0 20px 25px -5px #00000033,
+  0 8px 10px -6px #0000001a;
+
+// --- Transitions ---
+$transition-fast: 0.15s ease;
+$transition-duration: 0.25s;

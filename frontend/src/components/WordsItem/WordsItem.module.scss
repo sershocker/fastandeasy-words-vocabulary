@@ -1,94 +1,198 @@
-@use "../../styles/variables" as *;
+@use "@/styles/variables" as *;
 
 .item {
-  display: grid;
-  grid-template-columns: 1fr 3fr 1fr 0.3fr;
-  grid-template-rows: 1fr;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid var(--border-color);
-  overflow: hidden;
-  transition: transform 0.4s ease;
-  cursor: pointer;
-  background-color: #ffffff;
+  width: 100%;
+  max-width: 960px;
+  box-sizing: border-box;
 
-  > * {
-    height: 100%;
-    display: flex;
-    align-items: center;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+
+  background-color: $bg-surface;
+  border: 1.5px solid $composer-border;
+  border-radius: 22px;
+  box-shadow: 0 2px 8px -2px #1f29370f;
+  cursor: pointer;
+  user-select: none;
 
   transition:
-    transform 0.2s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    border-color $transition-fast,
+    box-shadow $transition-fast,
+    transform $transition-fast,
+    opacity $transition-fast;
 
-  &:hover:not(&__active) {
-    //transform: scale(1.01);
-    background-color: var(--color-primary-pale);
-    box-shadow: 0px 0px 5px var(--border-color);
-
-    .input::placeholder {
-      color: var(--color-text-pale);
-    }
-  }
-
-  > :not(:last-child) {
-    //border-right: 1px solid var(--border-color);
-    padding-right: 0.3rem;
-  }
-  &__active {
-    .input {
-      &::placeholder {
-        color: var(--color-text-pale);
-      }
-    }
-    background-color: var(--color-secondary-pale);
-  }
-}
-
-.addButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  min-width: 0;
-  padding: 0;
-
-  line-height: 1;
-  background-color: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  //border: 1px solid var(--border-color);
-  border: none;
-  border-radius: 100% 100%;
-  font: inherit;
-
-  &:hover {
-    background-color: var(--color-primary, #e5e7eb);
-  }
-}
-
-.input {
-  width: 100%; // Растягивает поле на всю ширину своей колонки (особенно важно для 3fr)
-  min-width: 0; // Разрешает полю сжиматься меньше стандартной ширины браузера (важно для 1fr)
-  box-sizing: border-box;
-  font: inherit;
-  //border: 1px solid var(--border-color);
-  //border-radius: 0.35rem;
-  border: none;
-  background-color: transparent;
-
-  &:focus {
+  &:hover,
+  &:focus-visible {
     outline: none;
-    border-color: var(--color-primary, #3b82f6);
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 3px var(--color-primary-pale),
+      0 6px 16px -4px #3b82f61f;
   }
 
-  &::placeholder {
-    color: var(--color-primary-pale);
+  &:active {
+    transform: scale(0.995);
+  }
+
+  &.deleting {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    border-radius: 18px;
+    padding: 8px 8px 8px 12px;
+    gap: 8px;
+  }
+}
+
+.contentGroup {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+
+  @media (max-width: $breakpoint-phone) {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+}
+
+.cell {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: $breakpoint-phone) {
+    flex: 1 1 calc(50% - 10px);
+    font-size: 0.9rem;
+  }
+}
+
+.original {
+  font-weight: 600;
+}
+
+.definition {
+  flex: 1.6 1 0;
+  color: var(--color-text-pale);
+  font-size: 0.9rem;
+
+  &.empty {
+    opacity: 0.45;
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    flex: 1 1 100%;
+    order: 3;
+    font-size: 0.82rem;
+    padding-top: 3px;
+    border-top: 1px solid $divider-color;
+  }
+}
+
+.translation {
+  font-weight: 500;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background-color: $divider-color;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-phone) {
+    &:nth-of-type(2) {
+      display: none;
+    }
+  }
+}
+
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color $transition-duration ease,
+    color $transition-duration ease,
+    border-color $transition-duration ease;
+
+  @media (max-width: $breakpoint-phone) {
+    padding: 3px 7px;
+    font-size: 0.74rem;
+  }
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+
+  background-color: transparent;
+  color: var(--color-text-pale);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $input-bg-hover;
+    color: var(--color-text);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.deleteButton {
+  &:hover:not(:disabled) {
+    background-color: $error-bg;
+    color: $error-color;
+  }
+}
+
+// Кнопка редактирования скрыта на десктопе (там кликают по самой карточке) и появляется на мобилке
+.mobileEditButton {
+  display: none;
+
+  @media (max-width: $breakpoint-phone) {
+    display: flex;
   }
 }

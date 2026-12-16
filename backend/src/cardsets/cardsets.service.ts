@@ -74,19 +74,20 @@ export class CardsetsService {
     // Проверяем существование набора
     await this.ensureExists(cardsetId);
 
-    // База сама считает среднее арифметическое на уровне SQL
+    // База сама считает среднее арифметическое по словам, привязанным к этому набору
     const aggregation = await this.prisma.word.aggregate({
-      where: { cardsetId },
+      where: {
+        cardsets: {
+          some: { id: cardsetId },
+        },
+      },
       _avg: {
         rating: true,
       },
     });
 
-    // Если слов в наборе нет, _avg.rating вернет null -> ставим 0
-    // Округляем до целого, так как в схеме Cardset.rating имеет тип Int
-    const newRating = aggregation._avg.rating
-      ? Math.round(aggregation._avg.rating)
-      : 0;
+    // Если слов в наборе нет, _avg.rating вернёт null -> ставим 0
+    const newRating = Math.round(aggregation._avg.rating ?? 0);
 
     await this.prisma.cardset.update({
       where: { id: cardsetId },

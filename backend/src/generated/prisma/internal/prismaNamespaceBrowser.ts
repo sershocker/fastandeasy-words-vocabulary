@@ -71,7 +71,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const CardsetScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  definition: 'definition',
+  description: 'description',
   rating: 'rating',
   color: 'color',
   icon: 'icon'
@@ -85,8 +85,7 @@ export const WordScalarFieldEnum = {
   original: 'original',
   definition: 'definition',
   translation: 'translation',
-  rating: 'rating',
-  cardsetId: 'cardsetId'
+  rating: 'rating'
 } as const
 
 export type WordScalarFieldEnum = (typeof WordScalarFieldEnum)[keyof typeof WordScalarFieldEnum]

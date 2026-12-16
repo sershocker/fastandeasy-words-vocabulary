@@ -5,6 +5,7 @@ export interface Cardset {
   icon: ReactNode; // Позволяет передавать как SVG/компоненты иконок, так и строки/эмодзи
   name: string;
   color: string;
+  description?: string | null;
 }
 
 export interface CardsetDto {
@@ -12,4 +13,5 @@ export interface CardsetDto {
   icon: string;
   name: string;
   color: string;
+  description?: string | null;
 }

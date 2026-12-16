@@ -1,0 +1,186 @@
+@use "@/styles/variables" as *;
+
+.panelWrapper {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px var(--spacing-md);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 75%, rgba(255, 255, 255, 0));
+
+  @media (max-width: $breakpoint-phone) {
+    padding: 8px 10px;
+  }
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 6px 6px 6px 16px;
+  box-sizing: border-box;
+
+  background-color: $bg-surface;
+  border: 1.5px solid $composer-border;
+  border-radius: 26px; // Форма капсулы как в мессенджере
+  box-shadow: $composer-shadow;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+
+  // Подсветка всей панели при фокусе внутри любого инпута
+  &:focus-within {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 3px var(--color-primary-pale),
+      0 8px 24px -4px rgba(59, 130, 246, 0.16);
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    border-radius: 20px;
+    padding: 6px 6px 6px 12px;
+    align-items: flex-end;
+  }
+}
+
+.fieldsGroup {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+
+  @media (max-width: $breakpoint-phone) {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+}
+
+.field {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+
+  @media (max-width: $breakpoint-phone) {
+    // На телефоне original и translation стоят в первом ряду (по 50%)
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+.fieldDefinition {
+  // Пример использования шире остальных полей на десктопе
+  flex: 1.6 1 0;
+
+  @media (max-width: $breakpoint-phone) {
+    // На телефоне example переносится на вторую строку на всю ширину
+    flex: 1 1 100%;
+    order: 3;
+    border-top: 1px solid $divider-color;
+    padding-top: 2px;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background-color: $divider-color;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-phone) {
+    // На телефоне оставляем только разделитель между original и translation
+    &:nth-of-type(2) {
+      display: none;
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: transparent;
+  border: none;
+  text-overflow: ellipsis;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--color-text-pale);
+    opacity: 0.65;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    padding: 6px 4px;
+    font-size: 1.2rem;
+  }
+}
+
+.inputOriginal {
+  font-weight: 600;
+}
+
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0;
+
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    transform 0.15s ease,
+    opacity $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-secondary-pale);
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    background-color: var(--color-primary-pale);
+    color: var(--color-text-pale);
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0px;
+    align-self: center;
+  }
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

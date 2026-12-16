@@ -15,7 +15,7 @@ export const createCardset = async (payload: CreateCardsetPayload) => {
     },
     body: JSON.stringify({
       name: payload.name.trim(),
-      definition: payload.description?.trim() || undefined,
+      description: payload.description?.trim() || undefined,
       color: payload.color,
       icon: payload.icon,
     }),

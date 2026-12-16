@@ -1,8 +1,10 @@
+import type { Cardset } from "./Cardset";
+
 export interface Word {
   id: number;
   original: string;
-  definition: string | null;
+  definition?: string;
   translation: string;
-  rating: number;
-  cardsetId: number | null;
+  rating?: number;
+  cardsets?: Cardset[];
 }

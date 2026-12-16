@@ -2,22 +2,43 @@ import React, { useState, useEffect } from "react";
 import styles from "./CreateCardsetModal.module.scss";
 import { CARDSET_COLORS, CARDSET_ICONS, MAX_NAME_LENGTH, MAX_DESCRIPTION_LENGTH } from "./constants";
 import { createCardset } from "@/api/createCardset";
+import { updateCardset } from "@/api/updateCardset";
+import { deleteCardset } from "@/api/deleteCardset";
+import type { Cardset } from "@/types/Cardset";
 
 interface CreateCardsetModalProps {
+  initialData?: Cardset | null;
   onClose: () => void;
   onSuccess: () => void;
+  onDelete?: (deletedId: number | string) => void;
 }
 
-export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose, onSuccess }) => {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [selectedColor, setSelectedColor] = useState(CARDSET_COLORS[0]);
-  const [selectedIcon, setSelectedIcon] = useState(CARDSET_ICONS[0]);
+export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({
+  initialData = null,
+  onClose,
+  onSuccess,
+  onDelete,
+}) => {
+  const isEditMode = Boolean(initialData);
+
+  const [name, setName] = useState(initialData?.name ?? "");
+  const [description, setDescription] = useState(initialData?.description ?? "");
+  const [selectedColor, setSelectedColor] = useState(initialData?.color || CARDSET_COLORS[0]);
+  const [selectedIcon, setSelectedIcon] = useState(
+    typeof initialData?.icon === "string" ? initialData.icon : CARDSET_ICONS[0],
+  );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Закрытие по клавише Escape
+  useEffect(() => {
+    setName(initialData?.name ?? "");
+    setDescription(initialData?.description ?? "");
+    setSelectedColor(initialData?.color || CARDSET_COLORS[0]);
+    setSelectedIcon(typeof initialData?.icon === "string" ? initialData.icon : CARDSET_ICONS[0]);
+    setError(null);
+  }, [initialData]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !isSubmitting) {
@@ -40,30 +61,54 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
     setIsSubmitting(true);
     setError(null);
 
+    const payload = {
+      name: trimmedName,
+      description,
+      color: selectedColor,
+      icon: selectedIcon,
+    };
+
     try {
-      await createCardset({
-        name: trimmedName,
-        description,
-        color: selectedColor,
-        icon: selectedIcon,
-      });
+      if (isEditMode && initialData) {
+        await updateCardset(initialData.id, payload);
+      } else {
+        await createCardset(payload);
+      }
       onSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Не удалось создать набор");
+      setError(
+        err instanceof Error ? err.message : isEditMode ? "Не удалось обновить набор" : "Не удалось создать набор",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!initialData || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      await deleteCardset(initialData.id);
+      onDelete?.(initialData.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Не удалось удалить набор");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="create-cardset-title">
+    <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="cardset-modal-title">
       <div className={styles.header}>
         <div className={styles.headerTitleGroup}>
           <span className={styles.previewBadge} style={{ backgroundColor: `${selectedColor}22`, color: selectedColor }}>
             {selectedIcon}
           </span>
-          <h2 id="create-cardset-title" className={styles.title}>
-            Новый набор слов
+          <h2 id="cardset-modal-title" className={styles.title}>
+            {isEditMode ? "Редактирование набора" : "Новый набор слов"}
           </h2>
         </div>
 
@@ -79,7 +124,6 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
       </div>
 
       <form onSubmit={handleSubmit} className={styles.form}>
-        {/* Поле Name */}
         <div className={styles.field}>
           <div className={styles.labelRow}>
             <label htmlFor="cardset-name" className={styles.label}>
@@ -105,7 +149,6 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
           />
         </div>
 
-        {/* Поле Description */}
         <div className={styles.field}>
           <div className={styles.labelRow}>
             <label htmlFor="cardset-description" className={styles.label}>
@@ -127,7 +170,6 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
           />
         </div>
 
-        {/* Выбор цвета (10 цветов) */}
         <div className={styles.field}>
           <span className={styles.label}>Цвет набора</span>
           <div className={styles.colorGrid} role="radiogroup" aria-label="Цвет набора">
@@ -150,7 +192,6 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
           </div>
         </div>
 
-        {/* Выбор иконки (20 иконок) */}
         <div className={styles.field}>
           <span className={styles.label}>Иконка</span>
           <div className={styles.iconGrid} role="radiogroup" aria-label="Иконка набора">
@@ -176,14 +217,21 @@ export const CreateCardsetModal: React.FC<CreateCardsetModalProps> = ({ onClose,
 
         {error && <div className={styles.errorMessage}>{error}</div>}
 
-        {/* Кнопки действий */}
         <div className={styles.actions}>
-          <button type="button" className={styles.cancelButton} onClick={onClose} disabled={isSubmitting}>
-            Cancel
-          </button>
-          <button type="submit" className={styles.createButton} disabled={isSubmitting || !name.trim()}>
-            {isSubmitting ? "Creating..." : "Create"}
-          </button>
+          {isEditMode && (
+            <button type="button" className={styles.deleteButton} onClick={handleDelete} disabled={isSubmitting}>
+              Delete
+            </button>
+          )}
+
+          <div className={styles.rightActions}>
+            <button type="button" className={styles.cancelButton} onClick={onClose} disabled={isSubmitting}>
+              Cancel
+            </button>
+            <button type="submit" className={styles.createButton} disabled={isSubmitting || !name.trim()}>
+              {isSubmitting ? (isEditMode ? "Saving..." : "Creating...") : isEditMode ? "Save" : "Create"}
+            </button>
+          </div>
         </div>
       </form>
     </div>

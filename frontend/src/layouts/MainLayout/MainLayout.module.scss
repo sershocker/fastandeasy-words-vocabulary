@@ -1,13 +1,10 @@
-$breakpoint-tablet: 1024px;
-$breakpoint-phone: 790px;
+@use "../../styles/variables" as *;
 .main {
+  padding-top: var(--sidebar-width-collapsed);
   padding-left: var(--sidebar-width-desktop);
-  display: grid;
-  grid-template-areas:
-    "header header"
-    "main rightbar";
-  justify-content: space-between;
-  align-items: center;
+  display: flex;
+  justify-content: center;
+  //align-items: center;
 
   @media (max-width: $breakpoint-tablet) {
     padding-left: var(--sidebar-width-collapsed);
@@ -18,17 +15,8 @@ $breakpoint-phone: 790px;
   }
 }
 
-// .leftSidebar {
-//   grid-area: sidebar;
-// }
-
 .rightSidebar {
-  grid-area: rightbar;
   display: none;
-}
-
-.topBar {
-  grid-area: header;
 }
 
 .modalOverlay {

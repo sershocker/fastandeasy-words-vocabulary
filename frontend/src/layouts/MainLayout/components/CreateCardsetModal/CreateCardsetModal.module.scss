@@ -1,27 +1,13 @@
 @use "@/styles/variables" as *;
 
-// Локальные константы компонента на базе глобальных переменных
-$modal-bg: #ffffff;
-$modal-max-width: 480px;
-$modal-shadow:
-  0 20px 25px -5px rgba(0, 0, 0, 0.2),
-  0 8px 10px -6px rgba(0, 0, 0, 0.1);
-$input-border: rgba(31, 41, 55, 0.2);
-$input-bg-hover: rgba(75, 99, 131, 0.05);
-$error-color: #ef4444;
-$error-bg: rgba(239, 68, 68, 0.08);
-$radius-lg: calc(var(--border-radius) * 3); // 12px при базовом 4px
-$radius-md: calc(var(--border-radius) * 2); // 8px
-$transition-fast: 0.15s ease;
-
 .modal {
   width: 92vw;
   max-width: $modal-max-width;
   max-height: 90vh;
   overflow-y: auto;
-  background-color: $modal-bg;
+  background-color: $bg-surface;
   color: var(--color-text);
-  border-radius: $radius-lg;
+  border-radius: $border-radius-lg;
   box-shadow: $modal-shadow;
   padding: calc(var(--spacing-md) * 1.5);
   display: flex;
@@ -30,7 +16,7 @@ $transition-fast: 0.15s ease;
   animation: modalAppear 0.2s ease-out;
 
   @media (max-width: $breakpoint-phone) {
-    width: 94vw;
+    width: 85vw;
     padding: var(--spacing-md);
     gap: 12px;
   }
@@ -66,7 +52,7 @@ $transition-fast: 0.15s ease;
 .previewBadge {
   width: 38px;
   height: 38px;
-  border-radius: $radius-md;
+  border-radius: $border-radius-md;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +149,7 @@ $transition-fast: 0.15s ease;
   color: var(--color-text);
   background-color: #ffffff;
   border: 1px solid $input-border;
-  border-radius: $radius-md;
+  border-radius: $border-radius-md;
   outline: none;
   transition:
     border-color $transition-fast,
@@ -231,14 +217,14 @@ $transition-fast: 0.15s ease;
   }
 }
 
-// Сетка из 20 иконок: 10x2 на десктопе, 5x4 на телефонах
+// Сетка иконок: 8 в ряд на десктопе, 7 на телефонах
 .iconGrid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   gap: 6px;
 
   @media (max-width: $breakpoint-phone) {
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 8px;
   }
 }
@@ -252,7 +238,7 @@ $transition-fast: 0.15s ease;
   font-size: 1.25rem;
   background-color: transparent;
   border: 1.5px solid $input-border;
-  border-radius: $radius-md;
+  border-radius: $border-radius-md;
   cursor: pointer;
   transition:
     background-color $transition-fast,
@@ -277,7 +263,7 @@ $transition-fast: 0.15s ease;
 
 .errorMessage {
   padding: 8px 12px;
-  border-radius: $radius-md;
+  border-radius: $border-radius-md;
   background-color: $error-bg;
   color: $error-color;
   font-size: 0.85rem;
@@ -286,7 +272,7 @@ $transition-fast: 0.15s ease;
 .actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 10px;
   margin-top: 4px;
   padding-top: 12px;
@@ -294,20 +280,38 @@ $transition-fast: 0.15s ease;
 
   @media (max-width: $breakpoint-phone) {
     flex-direction: column-reverse;
+    align-items: stretch;
     gap: 8px;
   }
 }
 
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+
+  @media (max-width: $breakpoint-phone) {
+    flex-direction: column-reverse;
+    width: 100%;
+    margin-left: 0;
+    gap: 8px;
+  }
+}
+
+.deleteButton,
 .cancelButton,
 .createButton {
   padding: 10px 18px;
   font-size: 0.95rem;
   font-weight: 500;
   font-family: inherit;
-  border-radius: $radius-md;
+  border-radius: $border-radius-md;
   cursor: pointer;
   transition:
     background-color $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast,
     opacity $transition-fast;
 
   @media (max-width: $breakpoint-phone) {
@@ -317,6 +321,21 @@ $transition-fast: 0.15s ease;
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+.deleteButton {
+  background-color: $error-bg;
+  border: 1px solid transparent;
+  color: $error-color;
+
+  &:hover:not(:disabled) {
+    background-color: $error-color;
+    color: var(--color-text-white);
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    margin-top: 4px;
   }
 }
 

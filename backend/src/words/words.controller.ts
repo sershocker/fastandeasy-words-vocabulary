@@ -7,10 +7,17 @@ import {
   ParseIntPipe,
   Param,
   Body,
+  Query,
 } from '@nestjs/common';
 import { WordsService } from './words.service.js';
-import { IsInt, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { PartialType } from '@nestjs/swagger';
+import {
+  IsArray,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export class CreateWordDto {
   @IsString()
@@ -27,7 +34,12 @@ export class CreateWordDto {
 
   @IsInt()
   @IsOptional()
-  cardsetId?: number;
+  rating?: number;
+
+  @IsArray()
+  @IsInt({ each: true })
+  @IsOptional()
+  cardsetIds?: number[];
 }
 
 export class UpdateWordDto extends PartialType(CreateWordDto) {}
@@ -37,8 +49,12 @@ export class WordsController {
   constructor(private readonly wordsService: WordsService) {}
 
   @Get()
-  findAll() {
-    return this.wordsService.findAll();
+  findAll(@Query('cardsetId') cardsetId?: string) {
+    const parsedCardsetId =
+      cardsetId !== undefined && cardsetId !== ''
+        ? Number(cardsetId)
+        : undefined;
+    return this.wordsService.findAll(parsedCardsetId);
   }
 
   @Get(':id')
@@ -48,7 +64,6 @@ export class WordsController {
 
   @Post()
   create(@Body() body: CreateWordDto) {
-    console.log('create');
     return this.wordsService.create(body);
   }
 
@@ -59,7 +74,6 @@ export class WordsController {
 
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
-    console.log(id);
     return this.wordsService.remove(id);
   }
 }

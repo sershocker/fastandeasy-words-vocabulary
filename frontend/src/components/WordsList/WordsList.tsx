@@ -1,38 +1,54 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styles from "./WordsList.module.scss";
-import type { Word } from "../../types/word";
-import AddWord from "../WordsItem/WordsItem";
-import { API_URL } from "../../api/config";
+import type { Word } from "@/types/Word";
+import WordsItem from "../WordsItem/WordsItem";
 
-export default function WordsList() {
-  // Указываем Word[] вместо string[]
-  const [words, setWords] = useState<Word[]>([]);
+interface WordsListProps {
+  words: Word[];
+  isLoading?: boolean;
+  error?: string | null;
+  onWordDelete?: (id: number) => void;
+  onEditOpen?: (word: Word) => void;
+}
 
-  const handleWordAdded = (newWord: Word) => {
-    setWords((prev) => [...prev, newWord]);
-  };
-  const handleWordDelete = (id: number) => {
-    setWords((prev) => prev.filter((item) => item.id !== id));
-  };
+export default function WordsList({
+  words,
+  isLoading = false,
+  error = null,
+  onWordDelete,
+  onEditOpen,
+}: WordsListProps) {
+  if (isLoading) {
+    return (
+      <div className={styles.wordsList}>
+        <div className={styles.stateMessage}>Загрузка слов...</div>
+      </div>
+    );
+  }
 
-  useEffect(() => {
-    const fetchWords = async () => {
-      const response = await fetch(`${API_URL}/words`);
-      if (!response.ok) {
-        throw new Error(`${response.status}`);
-      }
-      const data: Word[] = await response.json();
-      setWords(data);
-    };
-    fetchWords();
-  }, []);
+  if (error) {
+    return (
+      <div className={styles.wordsList}>
+        <div className={`${styles.stateMessage} ${styles.error}`}>{error}</div>
+      </div>
+    );
+  }
+
+  if (words.length === 0) {
+    return (
+      <div className={styles.wordsList}>
+        <div className={styles.stateMessage}>
+          В этом наборе пока нет слов. Добавьте первое слово через панель снизу.
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.wordsList}>
-      {words.map((obj) => (
-        <AddWord key={obj.id} word={obj} onWordDelete={handleWordDelete} />
+      {words.map((word) => (
+        <WordsItem key={word.id} word={word} onWordDelete={onWordDelete} onEditOpen={onEditOpen} />
       ))}
-      <AddWord onWordAdded={handleWordAdded} />
     </div>
   );
 }

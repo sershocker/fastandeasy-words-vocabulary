@@ -1,30 +1,5 @@
 @use "@/styles/variables" as *;
 
-$sidebar-width-desktop: var(--sidebar-width-desktop);
-$sidebar-width-collapsed: var(--sidebar-width-collapsed);
-$transition-duration: 0.25s;
-$breakpoint-tablet: 1024px;
-$breakpoint-phone: 790px !default;
-
-// Цвета
-$bg-color: var(--color-text-pale);
-$hover-bg: #ffffff0f;
-$active-bg: #ffffff1f;
-$text-color: #f4f4f6;
-$text-muted: #9ca3af;
-$border-color: #ffffff14;
-$shadow-color: #00000066;
-$overlay-bg: #00000080;
-$scrollbar-thumb-bg: #ffffff26;
-$error-bg: #ef44441a;
-$error-text-color: #fca5a5;
-$retry-btn-bg: #ffffff1a;
-$retry-btn-hover-bg: #ffffff33;
-
-// Скругления (border-radius)
-$border-radius-md: 8px;
-$border-radius-sm: 4px;
-
 // Миксин для плавного проявления элементов при открытии панели
 @mixin fade-on-open {
   @media (max-width: $breakpoint-tablet) {
@@ -52,7 +27,7 @@ $border-radius-sm: 4px;
   position: fixed;
   top: 0;
   left: 0;
-  height: 100dvh;
+  height: 100vh;
   width: $sidebar-width-desktop;
   background-color: $bg-color;
   color: $text-color;

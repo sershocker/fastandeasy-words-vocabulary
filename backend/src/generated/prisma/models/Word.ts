@@ -29,13 +29,11 @@ export type AggregateWord = {
 export type WordAvgAggregateOutputType = {
   id: number | null
   rating: number | null
-  cardsetId: number | null
 }
 
 export type WordSumAggregateOutputType = {
   id: number | null
   rating: number | null
-  cardsetId: number | null
 }
 
 export type WordMinAggregateOutputType = {
@@ -44,7 +42,6 @@ export type WordMinAggregateOutputType = {
   definition: string | null
   translation: string | null
   rating: number | null
-  cardsetId: number | null
 }
 
 export type WordMaxAggregateOutputType = {
@@ -53,7 +50,6 @@ export type WordMaxAggregateOutputType = {
   definition: string | null
   translation: string | null
   rating: number | null
-  cardsetId: number | null
 }
 
 export type WordCountAggregateOutputType = {
@@ -62,7 +58,6 @@ export type WordCountAggregateOutputType = {
   definition: number
   translation: number
   rating: number
-  cardsetId: number
   _all: number
 }
 
@@ -70,13 +65,11 @@ export type WordCountAggregateOutputType = {
 export type WordAvgAggregateInputType = {
   id?: true
   rating?: true
-  cardsetId?: true
 }
 
 export type WordSumAggregateInputType = {
   id?: true
   rating?: true
-  cardsetId?: true
 }
 
 export type WordMinAggregateInputType = {
@@ -85,7 +78,6 @@ export type WordMinAggregateInputType = {
   definition?: true
   translation?: true
   rating?: true
-  cardsetId?: true
 }
 
 export type WordMaxAggregateInputType = {
@@ -94,7 +86,6 @@ export type WordMaxAggregateInputType = {
   definition?: true
   translation?: true
   rating?: true
-  cardsetId?: true
 }
 
 export type WordCountAggregateInputType = {
@@ -103,7 +94,6 @@ export type WordCountAggregateInputType = {
   definition?: true
   translation?: true
   rating?: true
-  cardsetId?: true
   _all?: true
 }
 
@@ -199,7 +189,6 @@ export type WordGroupByOutputType = {
   definition: string | null
   translation: string
   rating: number
-  cardsetId: number | null
   _count: WordCountAggregateOutputType | null
   _avg: WordAvgAggregateOutputType | null
   _sum: WordSumAggregateOutputType | null
@@ -231,8 +220,7 @@ export type WordWhereInput = {
   definition?: Prisma.StringNullableFilter<"Word"> | string | null
   translation?: Prisma.StringFilter<"Word"> | string
   rating?: Prisma.IntFilter<"Word"> | number
-  cardsetId?: Prisma.IntNullableFilter<"Word"> | number | null
-  cardset?: Prisma.XOR<Prisma.CardsetNullableScalarRelationFilter, Prisma.CardsetWhereInput> | null
+  cardsets?: Prisma.CardsetListRelationFilter
 }
 
 export type WordOrderByWithRelationInput = {
@@ -241,8 +229,7 @@ export type WordOrderByWithRelationInput = {
   definition?: Prisma.SortOrderInput | Prisma.SortOrder
   translation?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrderInput | Prisma.SortOrder
-  cardset?: Prisma.CardsetOrderByWithRelationInput
+  cardsets?: Prisma.CardsetOrderByRelationAggregateInput
 }
 
 export type WordWhereUniqueInput = Prisma.AtLeast<{
@@ -254,8 +241,7 @@ export type WordWhereUniqueInput = Prisma.AtLeast<{
   definition?: Prisma.StringNullableFilter<"Word"> | string | null
   translation?: Prisma.StringFilter<"Word"> | string
   rating?: Prisma.IntFilter<"Word"> | number
-  cardsetId?: Prisma.IntNullableFilter<"Word"> | number | null
-  cardset?: Prisma.XOR<Prisma.CardsetNullableScalarRelationFilter, Prisma.CardsetWhereInput> | null
+  cardsets?: Prisma.CardsetListRelationFilter
 }, "id">
 
 export type WordOrderByWithAggregationInput = {
@@ -264,7 +250,6 @@ export type WordOrderByWithAggregationInput = {
   definition?: Prisma.SortOrderInput | Prisma.SortOrder
   translation?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.WordCountOrderByAggregateInput
   _avg?: Prisma.WordAvgOrderByAggregateInput
   _max?: Prisma.WordMaxOrderByAggregateInput
@@ -281,15 +266,14 @@ export type WordScalarWhereWithAggregatesInput = {
   definition?: Prisma.StringNullableWithAggregatesFilter<"Word"> | string | null
   translation?: Prisma.StringWithAggregatesFilter<"Word"> | string
   rating?: Prisma.IntWithAggregatesFilter<"Word"> | number
-  cardsetId?: Prisma.IntNullableWithAggregatesFilter<"Word"> | number | null
 }
 
 export type WordCreateInput = {
   original: string
   definition?: string | null
   translation: string
-  rating: number
-  cardset?: Prisma.CardsetCreateNestedOneWithoutWordsInput
+  rating?: number
+  cardsets?: Prisma.CardsetCreateNestedManyWithoutWordsInput
 }
 
 export type WordUncheckedCreateInput = {
@@ -297,8 +281,8 @@ export type WordUncheckedCreateInput = {
   original: string
   definition?: string | null
   translation: string
-  rating: number
-  cardsetId?: number | null
+  rating?: number
+  cardsets?: Prisma.CardsetUncheckedCreateNestedManyWithoutWordsInput
 }
 
 export type WordUpdateInput = {
@@ -306,7 +290,7 @@ export type WordUpdateInput = {
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   translation?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
-  cardset?: Prisma.CardsetUpdateOneWithoutWordsNestedInput
+  cardsets?: Prisma.CardsetUpdateManyWithoutWordsNestedInput
 }
 
 export type WordUncheckedUpdateInput = {
@@ -315,7 +299,7 @@ export type WordUncheckedUpdateInput = {
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   translation?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
-  cardsetId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardsets?: Prisma.CardsetUncheckedUpdateManyWithoutWordsNestedInput
 }
 
 export type WordCreateManyInput = {
@@ -323,8 +307,7 @@ export type WordCreateManyInput = {
   original: string
   definition?: string | null
   translation: string
-  rating: number
-  cardsetId?: number | null
+  rating?: number
 }
 
 export type WordUpdateManyMutationInput = {
@@ -340,7 +323,6 @@ export type WordUncheckedUpdateManyInput = {
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   translation?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
-  cardsetId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type WordListRelationFilter = {
@@ -359,13 +341,11 @@ export type WordCountOrderByAggregateInput = {
   definition?: Prisma.SortOrder
   translation?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrder
 }
 
 export type WordAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrder
 }
 
 export type WordMaxOrderByAggregateInput = {
@@ -374,7 +354,6 @@ export type WordMaxOrderByAggregateInput = {
   definition?: Prisma.SortOrder
   translation?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrder
 }
 
 export type WordMinOrderByAggregateInput = {
@@ -383,103 +362,85 @@ export type WordMinOrderByAggregateInput = {
   definition?: Prisma.SortOrder
   translation?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrder
 }
 
 export type WordSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   rating?: Prisma.SortOrder
-  cardsetId?: Prisma.SortOrder
 }
 
-export type WordCreateNestedManyWithoutCardsetInput = {
-  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput> | Prisma.WordCreateWithoutCardsetInput[] | Prisma.WordUncheckedCreateWithoutCardsetInput[]
-  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetInput | Prisma.WordCreateOrConnectWithoutCardsetInput[]
-  createMany?: Prisma.WordCreateManyCardsetInputEnvelope
+export type WordCreateNestedManyWithoutCardsetsInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput> | Prisma.WordCreateWithoutCardsetsInput[] | Prisma.WordUncheckedCreateWithoutCardsetsInput[]
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetsInput | Prisma.WordCreateOrConnectWithoutCardsetsInput[]
   connect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
 }
 
-export type WordUncheckedCreateNestedManyWithoutCardsetInput = {
-  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput> | Prisma.WordCreateWithoutCardsetInput[] | Prisma.WordUncheckedCreateWithoutCardsetInput[]
-  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetInput | Prisma.WordCreateOrConnectWithoutCardsetInput[]
-  createMany?: Prisma.WordCreateManyCardsetInputEnvelope
+export type WordUncheckedCreateNestedManyWithoutCardsetsInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput> | Prisma.WordCreateWithoutCardsetsInput[] | Prisma.WordUncheckedCreateWithoutCardsetsInput[]
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetsInput | Prisma.WordCreateOrConnectWithoutCardsetsInput[]
   connect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
 }
 
-export type WordUpdateManyWithoutCardsetNestedInput = {
-  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput> | Prisma.WordCreateWithoutCardsetInput[] | Prisma.WordUncheckedCreateWithoutCardsetInput[]
-  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetInput | Prisma.WordCreateOrConnectWithoutCardsetInput[]
-  upsert?: Prisma.WordUpsertWithWhereUniqueWithoutCardsetInput | Prisma.WordUpsertWithWhereUniqueWithoutCardsetInput[]
-  createMany?: Prisma.WordCreateManyCardsetInputEnvelope
+export type WordUpdateManyWithoutCardsetsNestedInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput> | Prisma.WordCreateWithoutCardsetsInput[] | Prisma.WordUncheckedCreateWithoutCardsetsInput[]
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetsInput | Prisma.WordCreateOrConnectWithoutCardsetsInput[]
+  upsert?: Prisma.WordUpsertWithWhereUniqueWithoutCardsetsInput | Prisma.WordUpsertWithWhereUniqueWithoutCardsetsInput[]
   set?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   disconnect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   delete?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   connect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
-  update?: Prisma.WordUpdateWithWhereUniqueWithoutCardsetInput | Prisma.WordUpdateWithWhereUniqueWithoutCardsetInput[]
-  updateMany?: Prisma.WordUpdateManyWithWhereWithoutCardsetInput | Prisma.WordUpdateManyWithWhereWithoutCardsetInput[]
+  update?: Prisma.WordUpdateWithWhereUniqueWithoutCardsetsInput | Prisma.WordUpdateWithWhereUniqueWithoutCardsetsInput[]
+  updateMany?: Prisma.WordUpdateManyWithWhereWithoutCardsetsInput | Prisma.WordUpdateManyWithWhereWithoutCardsetsInput[]
   deleteMany?: Prisma.WordScalarWhereInput | Prisma.WordScalarWhereInput[]
 }
 
-export type WordUncheckedUpdateManyWithoutCardsetNestedInput = {
-  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput> | Prisma.WordCreateWithoutCardsetInput[] | Prisma.WordUncheckedCreateWithoutCardsetInput[]
-  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetInput | Prisma.WordCreateOrConnectWithoutCardsetInput[]
-  upsert?: Prisma.WordUpsertWithWhereUniqueWithoutCardsetInput | Prisma.WordUpsertWithWhereUniqueWithoutCardsetInput[]
-  createMany?: Prisma.WordCreateManyCardsetInputEnvelope
+export type WordUncheckedUpdateManyWithoutCardsetsNestedInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput> | Prisma.WordCreateWithoutCardsetsInput[] | Prisma.WordUncheckedCreateWithoutCardsetsInput[]
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutCardsetsInput | Prisma.WordCreateOrConnectWithoutCardsetsInput[]
+  upsert?: Prisma.WordUpsertWithWhereUniqueWithoutCardsetsInput | Prisma.WordUpsertWithWhereUniqueWithoutCardsetsInput[]
   set?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   disconnect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   delete?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
   connect?: Prisma.WordWhereUniqueInput | Prisma.WordWhereUniqueInput[]
-  update?: Prisma.WordUpdateWithWhereUniqueWithoutCardsetInput | Prisma.WordUpdateWithWhereUniqueWithoutCardsetInput[]
-  updateMany?: Prisma.WordUpdateManyWithWhereWithoutCardsetInput | Prisma.WordUpdateManyWithWhereWithoutCardsetInput[]
+  update?: Prisma.WordUpdateWithWhereUniqueWithoutCardsetsInput | Prisma.WordUpdateWithWhereUniqueWithoutCardsetsInput[]
+  updateMany?: Prisma.WordUpdateManyWithWhereWithoutCardsetsInput | Prisma.WordUpdateManyWithWhereWithoutCardsetsInput[]
   deleteMany?: Prisma.WordScalarWhereInput | Prisma.WordScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type WordCreateWithoutCardsetInput = {
+export type WordCreateWithoutCardsetsInput = {
   original: string
   definition?: string | null
   translation: string
-  rating: number
+  rating?: number
 }
 
-export type WordUncheckedCreateWithoutCardsetInput = {
+export type WordUncheckedCreateWithoutCardsetsInput = {
   id?: number
   original: string
   definition?: string | null
   translation: string
-  rating: number
+  rating?: number
 }
 
-export type WordCreateOrConnectWithoutCardsetInput = {
+export type WordCreateOrConnectWithoutCardsetsInput = {
   where: Prisma.WordWhereUniqueInput
-  create: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput>
+  create: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput>
 }
 
-export type WordCreateManyCardsetInputEnvelope = {
-  data: Prisma.WordCreateManyCardsetInput | Prisma.WordCreateManyCardsetInput[]
-}
-
-export type WordUpsertWithWhereUniqueWithoutCardsetInput = {
+export type WordUpsertWithWhereUniqueWithoutCardsetsInput = {
   where: Prisma.WordWhereUniqueInput
-  update: Prisma.XOR<Prisma.WordUpdateWithoutCardsetInput, Prisma.WordUncheckedUpdateWithoutCardsetInput>
-  create: Prisma.XOR<Prisma.WordCreateWithoutCardsetInput, Prisma.WordUncheckedCreateWithoutCardsetInput>
+  update: Prisma.XOR<Prisma.WordUpdateWithoutCardsetsInput, Prisma.WordUncheckedUpdateWithoutCardsetsInput>
+  create: Prisma.XOR<Prisma.WordCreateWithoutCardsetsInput, Prisma.WordUncheckedCreateWithoutCardsetsInput>
 }
 
-export type WordUpdateWithWhereUniqueWithoutCardsetInput = {
+export type WordUpdateWithWhereUniqueWithoutCardsetsInput = {
   where: Prisma.WordWhereUniqueInput
-  data: Prisma.XOR<Prisma.WordUpdateWithoutCardsetInput, Prisma.WordUncheckedUpdateWithoutCardsetInput>
+  data: Prisma.XOR<Prisma.WordUpdateWithoutCardsetsInput, Prisma.WordUncheckedUpdateWithoutCardsetsInput>
 }
 
-export type WordUpdateManyWithWhereWithoutCardsetInput = {
+export type WordUpdateManyWithWhereWithoutCardsetsInput = {
   where: Prisma.WordScalarWhereInput
-  data: Prisma.XOR<Prisma.WordUpdateManyMutationInput, Prisma.WordUncheckedUpdateManyWithoutCardsetInput>
+  data: Prisma.XOR<Prisma.WordUpdateManyMutationInput, Prisma.WordUncheckedUpdateManyWithoutCardsetsInput>
 }
 
 export type WordScalarWhereInput = {
@@ -491,25 +452,16 @@ export type WordScalarWhereInput = {
   definition?: Prisma.StringNullableFilter<"Word"> | string | null
   translation?: Prisma.StringFilter<"Word"> | string
   rating?: Prisma.IntFilter<"Word"> | number
-  cardsetId?: Prisma.IntNullableFilter<"Word"> | number | null
 }
 
-export type WordCreateManyCardsetInput = {
-  id?: number
-  original: string
-  definition?: string | null
-  translation: string
-  rating: number
-}
-
-export type WordUpdateWithoutCardsetInput = {
+export type WordUpdateWithoutCardsetsInput = {
   original?: Prisma.StringFieldUpdateOperationsInput | string
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   translation?: Prisma.StringFieldUpdateOperationsInput | string
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type WordUncheckedUpdateWithoutCardsetInput = {
+export type WordUncheckedUpdateWithoutCardsetsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   original?: Prisma.StringFieldUpdateOperationsInput | string
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -517,7 +469,7 @@ export type WordUncheckedUpdateWithoutCardsetInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type WordUncheckedUpdateManyWithoutCardsetInput = {
+export type WordUncheckedUpdateManyWithoutCardsetsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   original?: Prisma.StringFieldUpdateOperationsInput | string
   definition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -525,6 +477,35 @@ export type WordUncheckedUpdateManyWithoutCardsetInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
+
+/**
+ * Count Type WordCountOutputType
+ */
+
+export type WordCountOutputType = {
+  cardsets: number
+}
+
+export type WordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cardsets?: boolean | WordCountOutputTypeCountCardsetsArgs
+}
+
+/**
+ * WordCountOutputType without action
+ */
+export type WordCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WordCountOutputType
+   */
+  select?: Prisma.WordCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WordCountOutputType without action
+ */
+export type WordCountOutputTypeCountCardsetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CardsetWhereInput
+}
 
 
 export type WordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -533,8 +514,8 @@ export type WordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   definition?: boolean
   translation?: boolean
   rating?: boolean
-  cardsetId?: boolean
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
+  cardsets?: boolean | Prisma.Word$cardsetsArgs<ExtArgs>
+  _count?: boolean | Prisma.WordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["word"]>
 
 export type WordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -543,8 +524,6 @@ export type WordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   definition?: boolean
   translation?: boolean
   rating?: boolean
-  cardsetId?: boolean
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
 }, ExtArgs["result"]["word"]>
 
 export type WordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -553,8 +532,6 @@ export type WordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   definition?: boolean
   translation?: boolean
   rating?: boolean
-  cardsetId?: boolean
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
 }, ExtArgs["result"]["word"]>
 
 export type WordSelectScalar = {
@@ -563,24 +540,20 @@ export type WordSelectScalar = {
   definition?: boolean
   translation?: boolean
   rating?: boolean
-  cardsetId?: boolean
 }
 
-export type WordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "original" | "definition" | "translation" | "rating" | "cardsetId", ExtArgs["result"]["word"]>
+export type WordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "original" | "definition" | "translation" | "rating", ExtArgs["result"]["word"]>
 export type WordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
+  cardsets?: boolean | Prisma.Word$cardsetsArgs<ExtArgs>
+  _count?: boolean | Prisma.WordCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type WordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
-}
-export type WordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  cardset?: boolean | Prisma.Word$cardsetArgs<ExtArgs>
-}
+export type WordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type WordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $WordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Word"
   objects: {
-    cardset: Prisma.$CardsetPayload<ExtArgs> | null
+    cardsets: Prisma.$CardsetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -588,7 +561,6 @@ export type $WordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     definition: string | null
     translation: string
     rating: number
-    cardsetId: number | null
   }, ExtArgs["result"]["word"]>
   composites: {}
 }
@@ -983,7 +955,7 @@ readonly fields: WordFieldRefs;
  */
 export interface Prisma__WordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  cardset<T extends Prisma.Word$cardsetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Word$cardsetArgs<ExtArgs>>): Prisma.Prisma__CardsetClient<runtime.Types.Result.GetResult<Prisma.$CardsetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cardsets<T extends Prisma.Word$cardsetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Word$cardsetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CardsetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1018,7 +990,6 @@ export interface WordFieldRefs {
   readonly definition: Prisma.FieldRef<"Word", 'String'>
   readonly translation: Prisma.FieldRef<"Word", 'String'>
   readonly rating: Prisma.FieldRef<"Word", 'Int'>
-  readonly cardsetId: Prisma.FieldRef<"Word", 'Int'>
 }
     
 
@@ -1271,10 +1242,6 @@ export type WordCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Words.
    */
   data: Prisma.WordCreateManyInput | Prisma.WordCreateManyInput[]
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.WordIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1345,10 +1312,6 @@ export type WordUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Words to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.WordIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1418,9 +1381,9 @@ export type WordDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Word.cardset
+ * Word.cardsets
  */
-export type Word$cardsetArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Word$cardsetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Cardset
    */
@@ -1434,6 +1397,11 @@ export type Word$cardsetArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.CardsetInclude<ExtArgs> | null
   where?: Prisma.CardsetWhereInput
+  orderBy?: Prisma.CardsetOrderByWithRelationInput | Prisma.CardsetOrderByWithRelationInput[]
+  cursor?: Prisma.CardsetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CardsetScalarFieldEnum | Prisma.CardsetScalarFieldEnum[]
 }
 
 /**

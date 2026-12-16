@@ -1,42 +1,101 @@
-$breakpoint-tablet: 1024px;
-$breakpoint-phone: 790px;
+@use "@/styles/variables" as *;
+
+:root {
+  --bg-color: var(--color-secondary-pale);
+}
 
 .topBar {
-  width: 100hv;
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width-desktop);
+  right: 0;
+  box-sizing: border-box;
   height: var(--sidebar-width-collapsed);
   background-color: var(--color-secondary-pale);
+  border-bottom: 5px solid var(--bg-color);
   padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+
+  @media (max-width: $breakpoint-tablet) {
+    left: var(--sidebar-width-collapsed);
+  }
 
   @media (max-width: $breakpoint-phone) {
-    padding-left: 68px;
+    left: 0;
+    padding-left: 68px; // Место под фиксированную кнопку бургера слева
+    padding-right: 12px;
+    gap: 8px;
   }
 }
 
 .centerPanel {
   display: flex;
-  justify-content: start;
-  align-items: center;
-  padding: 0 10px;
-  gap: 20px;
+  align-items: center; // Выравнивает иконку, название, описание и кнопку строго в одну линию по центру
+  gap: 14px;
+  flex: 1;
+  min-width: 0; // Критически важно: разрешает контейнеру сжиматься и переносить текст внутри
 
-  .cardsetIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    font-size: 1.6rem;
-  }
-  .cardsetTitle {
-    color: var(--color-text-white);
-    font-size: 1.3rem;
-    font-family: inherit;
+  @media (max-width: $breakpoint-phone) {
+    gap: 10px;
   }
 }
 
+.cardsetIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cardsetTitle {
+  color: var(--color-text-white);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  white-space: nowrap; // Название набора не рвется на строки
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-phone) {
+    font-size: 1.1rem;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.cardsetDescription {
+  // Обычный блочный контейнер с line-clamp вместо display: flex, чтобы работало троеточие
+  display: -webkit-box;
+  -webkit-line-clamp: 2; // Максимум 2 строки при сжатии (при высоте шапки 68px 3 строки уже не поместятся)
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  flex: 0 1 auto; // Занимает только нужную ширину, но сжимается при нехватке места
+  min-width: 0;
+  color: rgba(244, 244, 246, 0.85);
+  font-size: 0.875rem;
+  font-family: inherit;
+  line-height: 1.25;
+  text-align: left;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25); // Аккуратный вертикальный разделитель между названием и описанием
+}
+
+.editButton {
+  flex-shrink: 0;
+}
+
 .rightPanel {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }

@@ -1,17 +1,37 @@
 import React from "react";
+import { type CSSProperties } from "react";
 import styles from "./TopBar.module.scss";
 import IconButton from "@/components/IconButton/IconButton";
-import { UserRound } from "lucide-react";
+import { UserRound, PenLine } from "lucide-react";
+import type { Cardset } from "@/types/Cardset";
 
 interface TopBarProps {
   className?: string;
+  item: Cardset | null;
+  onEditClick?: () => void;
 }
-function TopBar({ className }: TopBarProps) {
+function TopBar({ className, item, onEditClick }: TopBarProps) {
   return (
-    <div className={`${className} ${styles.topBar}`}>
+    <div
+      style={item?.color ? ({ "--bg-color": item?.color } as CSSProperties) : undefined}
+      className={`${className} ${styles.topBar}`}
+    >
       <div className={`${styles.centerPanel}`}>
-        <span className={styles.cardsetIcon}>🗂️</span>
-        <span className={`${styles.cardsetTitle}`}>All words</span>
+        {item?.id === "all-words" || (
+          <IconButton
+            icon={<PenLine />}
+            text="Edit"
+            color="FFF"
+            isVertical
+            showText={false}
+            isRound
+            isActive
+            onClick={onEditClick}
+          />
+        )}
+        <span className={styles.cardsetIcon}>{item?.icon}</span>
+        <span className={`${styles.cardsetTitle}`}>{item?.name}</span>
+        <div className={`${styles.cardsetDescription}`}>{item?.description}</div>
       </div>
       <div className={`${styles.rightPanel}`}>
         <IconButton icon={<UserRound />} text="Log in" color="FFF" isVertical showText={false} isRound isActive />
